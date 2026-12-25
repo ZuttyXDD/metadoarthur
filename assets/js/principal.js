@@ -33,15 +33,15 @@
      Aparece antes do 3D carregar e fica no lugar dele quando não há WebGL.
      O pódio da imagem é alinhado ao mesmo ponto que a câmera 3D usa. */
   var palco = $('.inicio__palco'), estIni = $('.inicio .estacao'), reserva = $('.inicio__reserva');
-  var FOTO = { larga: { w: 1920, h: 1080, px: .585, py: .8, a: .482 }, alta: { w: 900, h: 1700, px: .3, py: .8425, a: .3285 } };
+  var FOTO = { larga: { w: 1920, h: 1080, px: .585, py: .8, a: .482 }, media: { w: 1200, h: 1460, px: .5435, py: .8, a: .2907 }, alta: { w: 900, h: 1700, px: .3, py: .8425, a: .3285 } };
   function alinhar() {
-    if (!palco || palco.classList.contains('viva')) return; var W = palco.clientWidth, H = palco.clientHeight, alto = W / H < .82, f = alto ? FOTO.alta : FOTO.larga, imgs = B.$$('img', reserva);
-    var X = (alto ? .3 : Math.min(.585, 1 - 5.2 / (8.5 * W / H))) * W, Y = (alto ? .8425 : .8) * H, k = 1, tx = $('.inicio__texto'), n;
+    if (!palco || palco.classList.contains('viva')) return; var W = palco.clientWidth, H = palco.clientHeight, alto = W / H < .82, forma = alto ? 'alta' : W / H < 1.34 ? 'media' : 'larga', f = FOTO[forma], imgs = B.$$('img', reserva);
+    var X = (alto ? .3 : forma === 'media' ? f.px : Math.min(.585, 1 - 5.2 / (8.5 * W / H))) * W, Y = (alto ? .8425 : .8) * H, k = 1, tx = $('.inicio__texto'), n;
     for (n = 0; n < 3; n++) {
       k = Math.max(X / (f.px * f.w), (W - X) / ((1 - f.px) * f.w), Y / (f.py * f.h), (H - Y) / ((1 - f.py) * f.h));
       if (alto) Y = Math.max(.8425 * H, Math.min(.972 * H, tx.offsetTop + tx.offsetHeight + 14 + f.a * f.h * k));   // não cobre os botões
     }
-    imgs.forEach(function (i) { var e = i.getAttribute('data-forma') === (alto ? 'alta' : 'larga'); i.hidden = !e; if (e) { i.style.width = f.w * k + 'px'; i.style.height = f.h * k + 'px'; i.style.left = X - f.px * f.w * k + 'px'; i.style.top = Y - f.py * f.h * k + 'px'; } });
+    imgs.forEach(function (i) { var e = i.getAttribute('data-forma') === forma; i.hidden = !e; if (e) { i.style.width = f.w * k + 'px'; i.style.height = f.h * k + 'px'; i.style.left = X - f.px * f.w * k + 'px'; i.style.top = Y - f.py * f.h * k + 'px'; } });
     var A = f.a * f.h * k; estIni.style.setProperty('--arthur', A.toFixed(1) + 'px'); estIni.style.transform = 'translate(' + (X - A / 2).toFixed(1) + 'px,' + (Y - A).toFixed(1) + 'px)'; if (MDA.estacoes.ativa) MDA.estacoes.medir();
   }
   if (palco) { alinhar(); addEventListener('resize', alinhar); }

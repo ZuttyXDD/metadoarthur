@@ -37,6 +37,20 @@ MDA.album = (function () {
   }
   /* espaço vazio do álbum, para um ano que ainda não chegou */
   function vaga(ano) { var li = el('li', 'figurinha figurinha--vaga'); li.appendChild(el('strong', '', ano)); li.appendChild(el('span', '', 'Espaço guardado')); return li; }
+  /* mural: um tijolo para cada pessoa, sem limite, e os espaços guardados até completar a parede */
+  function mural(vez) {
+    MDA.servicos.apoiadores().then(function (r) {
+      var l = r.nomes; if (!r.completo && vez < 3) setTimeout(mural, [4000, 12000, 30000][vez], vez + 1);
+      B.$$('.tijolos').forEach(function (ul) {
+        var vagas = Math.ceil(Math.max(+ul.getAttribute('data-vagas') || 12, l.length) / 12) * 12, f = document.createDocumentFragment();   // múltiplo de 12: fecha a fileira com 2, 3 ou 4 tijolos
+        if (ul.closest('.parede')) { var topo = el('li', 'tampo'); topo.setAttribute('aria-hidden', 'true'); f.appendChild(topo); }
+        for (var i = 0; i < vagas; i++) { var li = el('li', l[i] ? 'gente' : '', l[i] ? l[i].nome : ''); if (l[i]) li.setAttribute('dir', 'auto'); else li.setAttribute('aria-hidden', 'true'); f.appendChild(li); }
+        ul.textContent = ''; ul.appendChild(f);
+      });
+      B.$$('[data-mural-vazio]').forEach(function (e) { e.hidden = l.length > 0 || !r.completo; }); B.$$('[data-mural-cheio]').forEach(function (e) { e.hidden = !l.length; }); B.$$('[data-mural-falhou]').forEach(function (e) { e.hidden = r.completo; });
+      B.$$('[data-mural-total]').forEach(function (e) { e.textContent = l.length === 1 ? '1 pessoa já está no mural.' : l.length + ' pessoas já estão no mural.'; });
+    });
+  }
   function iniciar() {
     var D = MDA.servicos.dados, m = MDA.servicos.metaLocal();
     B.$$('.album').forEach(function (ul) {
@@ -49,13 +63,7 @@ MDA.album = (function () {
       B.$$('.figurinha--atual').forEach(function (li) { if (!li.contains(document.activeElement) && !li.querySelector('[aria-pressed=true]')) li.parentNode.replaceChild(figurinha(Object.assign({ exemplo: false }, MDA.servicos.metaLocal()), true), li); });
     });
     B.$$('[data-tem-exemplo]').forEach(function (e) { e.hidden = !D.historico.some(function (h) { return h.exemplo; }); });
-    MDA.servicos.apoiadores().then(function (l) {
-      B.$$('.tijolos').forEach(function (ul) {
-        var vagas = Math.max(+ul.getAttribute('data-vagas') || 16, l.length); ul.textContent = '';
-        for (var i = 0; i < vagas; i++) { var li = el('li', '', l[i] ? l[i].nome : ''); if (!l[i]) li.setAttribute('aria-hidden', 'true'); ul.appendChild(li); }
-      });
-      B.$$('[data-mural-vazio]').forEach(function (e) { e.hidden = l.length > 0; }); B.$$('[data-mural-cheio]').forEach(function (e) { e.hidden = !l.length; });
-    });
+    if (B.$('.tijolos')) { mural(0); B.ouvir('mural:mudou', function () { mural(0); }); }
   }
   return { iniciar: iniciar };
 })();

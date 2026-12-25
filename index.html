@@ -23,9 +23,10 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/base.css?v=202612251856">
-<link rel="stylesheet" href="assets/css/inicio.css?v=202612251856">
-<link rel="preload" as="image" href="assets/img/palco-largo.webp" media="(min-aspect-ratio: 82/100)">
+<link rel="stylesheet" href="assets/css/base.css?v=202612252003">
+<link rel="stylesheet" href="assets/css/inicio.css?v=202612252003">
+<link rel="preload" as="image" href="assets/img/palco-largo.webp" media="(min-aspect-ratio: 134/100)">
+<link rel="preload" as="image" href="assets/img/palco-medio.webp" media="(min-aspect-ratio: 82/100) and (max-aspect-ratio: 133/100)">
 <link rel="preload" as="image" href="assets/img/palco-alto.webp" media="(max-aspect-ratio: 82/100)">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -59,6 +60,7 @@
   <div class="inicio__palco palco3d" aria-hidden="true">
     <div class="inicio__reserva">
       <img data-forma="larga" src="assets/img/palco-largo.webp" alt="" width="1920" height="1080" style="inset:0;width:100%;height:100%;object-fit:cover">
+      <img data-forma="media" src="assets/img/palco-medio.webp" alt="" width="1200" height="1460" hidden loading="lazy">
       <img data-forma="alta" src="assets/img/palco-alto.webp" alt="" width="900" height="1700" hidden loading="lazy">
     </div>
     <canvas></canvas>
@@ -152,6 +154,14 @@
           <p class="pix__total"></p>
           <div class="pix__acoes"><a class="tecla" href="#progresso" data-arthur="encantado">Ver a barra subir</a><button class="pix__voltar" type="button" data-pix-voltar>Apoiar de novo</button></div>
         </div>
+        <form class="pix__mural" id="pix-mural" novalidate hidden>
+          <h4>Quer entrar no mural de quem ajudou?</h4>
+          <p id="mural-ajuda"></p>
+          <div class="pix__nome"><label for="mural-nome">Nome ou apelido</label><input id="mural-nome" type="text" maxlength="40" autocomplete="nickname" aria-describedby="mural-ajuda mural-erro"><button class="tecla tecla--pequena" type="submit">Quero aparecer</button></div>
+          <p class="pix__nome-erro" id="mural-erro" role="alert"></p>
+          <button class="pix__voltar" id="mural-anonimo" type="button">Aparecer como Anônimo</button>
+        </form>
+        <p class="pix__pedido" id="mural-pedido" role="status" hidden></p>
         <div data-pix="expirado" hidden>
           <p>Nada foi cobrado. Se você pagou bem no finzinho, o valor entra na barra sozinho em alguns minutos.</p>
           <div class="pix__acoes"><button class="tecla" type="button" data-pix-voltar>Gerar outro Pix</button></div>
@@ -189,11 +199,12 @@
   <div class="miolo mural__linha">
     <div>
       <h2 id="titulo-mural" class="linhas"><span><span>Mural de quem</span></span> <span><span>ajudou</span></span></h2>
-      <p data-mural-vazio><span data-se="fechado" hidden>O mural está vazio porque os apoios ainda não abriram. Quando abrirem, só</span><span data-se="aberto">O mural está vazio por enquanto. Só</span> aparece aqui quem autorizar o próprio nome.</p>
-      <p data-mural-cheio hidden>Obrigado a cada pessoa deste mural. Só aparece aqui quem autorizou o próprio nome.</p>
+      <p data-mural-vazio><span data-se="fechado" hidden>O mural está vazio porque os apoios ainda não abriram. Quando abrirem, só</span><span data-se="aberto">O mural está vazio por enquanto. Só</span> aparece aqui quem quiser, com o nome que escolher.</p>
+      <p data-mural-falhou hidden>Não deu para carregar todos os nomes agora. Atualize a página em alguns minutos.</p>
+      <p data-mural-cheio hidden>Obrigado a cada pessoa deste mural! Só aparece aqui quem quis, com o nome que escolheu.</p>
       <a class="elo" href="pages/apoiadores.html" data-arthur="curioso">Ver a página do mural</a>
     </div>
-    <div class="parede"><div class="estacao" data-estacao="mural" data-contexto="apoiadores" data-modo="sentado"></div><ul class="tijolos" data-vagas="16" data-arthur-alvo></ul></div>
+    <div class="parede"><div class="estacao" data-estacao="mural" data-contexto="apoiadores" data-modo="sentado"></div><ul class="tijolos" data-vagas="12" data-arthur-alvo></ul></div>
   </div>
   <div class="divisa" style="color:var(--noite)" aria-hidden="true"></div>
 </section>
@@ -234,28 +245,28 @@
   </div>
 </footer>
 <noscript><style>.troca,.form,.som-caixa,.acoes button{display:none!important}</style></noscript>
-<script defer src="data/meta.js?v=202612251856"></script>
-<script defer src="assets/js/base.js?v=202612251856"></script>
-<script defer src="assets/js/servicos.js?v=202612251856"></script>
-<script defer src="assets/js/arthur/nucleo.js?v=202612251856"></script>
-<script defer src="assets/js/arthur/cabelo.js?v=202612251856"></script>
-<script defer src="assets/js/arthur/rig.js?v=202612251856"></script>
-<script defer src="assets/js/arthur/dados.js?v=202612251856"></script>
-<script defer src="assets/js/arthur/movimento.js?v=202612251856"></script>
-<script defer src="assets/js/arthur/falas-dados.js?v=202612251856"></script>
-<script defer src="assets/js/arthur/voz.js?v=202612251856"></script>
-<script defer src="assets/js/arthur/dialogos.js?v=202612251856"></script>
-<script defer src="assets/js/arthur/cerebro.js?v=202612251856"></script>
-<script defer src="assets/js/arthur/estacoes.js?v=202612251856"></script>
-<script defer src="assets/js/cena3d/gerente.js?v=202612251856"></script>
-<script defer src="assets/js/cena3d/pecas.js?v=202612251856"></script>
-<script defer src="assets/js/cena3d/cenas.js?v=202612251856"></script>
-<script defer src="assets/js/interface/sons.js?v=202612251856"></script>
-<script defer src="assets/js/interface/pagina.js?v=202612251856"></script>
-<script defer src="assets/js/interface/trilha.js?v=202612251856"></script>
-<script defer src="assets/js/interface/apoio.js?v=202612251856"></script>
-<script defer src="assets/js/interface/pix.js?v=202612251856"></script>
-<script defer src="assets/js/interface/album.js?v=202612251856"></script>
-<script defer src="assets/js/principal.js?v=202612251856"></script>
+<script defer src="data/meta.js?v=202612252003"></script>
+<script defer src="assets/js/base.js?v=202612252003"></script>
+<script defer src="assets/js/servicos.js?v=202612252003"></script>
+<script defer src="assets/js/arthur/nucleo.js?v=202612252003"></script>
+<script defer src="assets/js/arthur/cabelo.js?v=202612252003"></script>
+<script defer src="assets/js/arthur/rig.js?v=202612252003"></script>
+<script defer src="assets/js/arthur/dados.js?v=202612252003"></script>
+<script defer src="assets/js/arthur/movimento.js?v=202612252003"></script>
+<script defer src="assets/js/arthur/falas-dados.js?v=202612252003"></script>
+<script defer src="assets/js/arthur/voz.js?v=202612252003"></script>
+<script defer src="assets/js/arthur/dialogos.js?v=202612252003"></script>
+<script defer src="assets/js/arthur/cerebro.js?v=202612252003"></script>
+<script defer src="assets/js/arthur/estacoes.js?v=202612252003"></script>
+<script defer src="assets/js/cena3d/gerente.js?v=202612252003"></script>
+<script defer src="assets/js/cena3d/pecas.js?v=202612252003"></script>
+<script defer src="assets/js/cena3d/cenas.js?v=202612252003"></script>
+<script defer src="assets/js/interface/sons.js?v=202612252003"></script>
+<script defer src="assets/js/interface/pagina.js?v=202612252003"></script>
+<script defer src="assets/js/interface/trilha.js?v=202612252003"></script>
+<script defer src="assets/js/interface/apoio.js?v=202612252003"></script>
+<script defer src="assets/js/interface/pix.js?v=202612252003"></script>
+<script defer src="assets/js/interface/album.js?v=202612252003"></script>
+<script defer src="assets/js/principal.js?v=202612252003"></script>
 </body>
 </html>

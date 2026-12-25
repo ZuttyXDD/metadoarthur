@@ -20,8 +20,8 @@ O site tem três modos:
 
 | Modo | Como liga | O que acontece |
 |---|---|---|
-| fechado | `apoio.aberto: false` em `data/meta.js` | Mostra só a prévia. Nenhum pedido vai ao servidor |
-| teste | abrir o site com `?pix=teste` no fim do endereço | Usa o servidor em Homologação, com aviso de teste na tela |
+| fechado | `apoio.aberto: false` em `data/meta.js` | Mostra só a prévia. O total e o mural continuam vindo do servidor |
+| teste | abrir o site com `?pix=teste` no fim do endereço | Só tem efeito com o servidor em Homologação, com aviso de teste na tela |
 | aberto | `apoio.aberto: true` | Pix de verdade. Só funciona com o servidor em Produção |
 
 O servidor informa em que ambiente está. Se ele não combinar com o modo, o site se fecha sozinho: com `aberto: true` e o servidor em Homologação, nenhum código aparece e o total de teste não entra na barra.
@@ -33,10 +33,12 @@ O endereço do servidor fica em `apoio.servidor`, em `data/meta.js`. Ele é púb
 | Pedido | Resposta |
 |---|---|
 | `GET /meta` | `{ "arrecadado": 85000, "arrecadadoDemonstracao": false }` (centavos) |
+| `GET /apoiadores` | `[{ "nome": "...", "ano": 2027 }]`: todo mundo do mural |
+| `POST /apoios/:id/mural` com `{ "nome": "..." }` ou `{ "anonimo": true }` | `{ "mural": { "nome": "...", "aparece": "nome" } }`; o impróprio volta com `"nome": "Anônimo"` |
 | `POST /apoios` com `{ "valor": 5000 }` | `{ "situacao": "aguardando", "id": "...", "valor": 5000, "copiaECola": "...", "expira": "...", "ambiente": "homologacao" }` |
 | `GET /apoios/:id` | `{ "situacao": "aguardando", "valor": 5000, "copiaECola": "...", "expira": "..." }`; depois, `"pago"` ou `"expirado"` |
 
-O total da barra é `arrecadado` de `data/meta.js` (o que foi juntado fora do Pix) mais o `arrecadado` do servidor. Os nomes do mural são escritos à mão em `data/meta.js`, só com autorização.
+O total da barra é `arrecadado` de `data/meta.js` (o que foi juntado fora do Pix) mais o `arrecadado` do servidor. Os nomes do mural são os de quem apoiou e quis aparecer, mais os escritos em `data/meta.js`, sempre com autorização.
 
 Em Produção, o Worker libera CORS só para o domínio do site.
 
@@ -46,7 +48,7 @@ Em Produção, o Worker libera CORS só para o domínio do site.
 - **Valor:** valide de novo no servidor (mínimo, máximo, número inteiro de centavos). O que chega do navegador não é confiável.
 - **Confirmação:** sem webhook. O Worker consulta a cobrança na API, quando a pessoa está na página e numa rotina a cada 5 minutos. Só a resposta do Efí marca um apoio como pago.
 - **Repetição:** o mesmo aviso pode chegar mais de uma vez. Use o `txid` e o `endToEndId` como chaves únicas.
-- **Guarda:** cobrança vencida sem pagamento é apagada depois de 30 dias. Nome e CPF de quem paga não chegam ao banco de dados.
+- **Guarda:** cobrança vencida sem pagamento é apagada depois de 30 dias. Nome e CPF de quem paga não chegam ao banco de dados. O nome do mural é outro: a própria pessoa escreve, e ele só aparece depois do Pix pago e da verificação automática.
 - **Total:** calcule `arrecadado` somando os pagamentos confirmados no banco. Nunca some no navegador.
 - **Abuso:** limite de pedidos por IP em `POST /apoios` e, se precisar, Turnstile.
 

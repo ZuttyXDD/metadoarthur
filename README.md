@@ -30,7 +30,7 @@ Quase tudo fica em **`data/meta.js`**, com comentários:
 | Valores sugeridos | `apoio.sugestoes` |
 | Abrir ou fechar os apoios por Pix | `apoio.aberto` (leia `docs/INTEGRACAO-EFI.md` antes) |
 | Figurinhas de anos anteriores | `historico` |
-| Nomes no mural (só com autorização) | `apoiadores` |
+| Nomes no mural | entram sozinhos (veja abaixo); à mão, em `apoiadores` |
 | Voz ligada ao abrir | `voz.ligada` (`false` deixa só pelo botão) |
 | Música de fundo | `musica.ligada` e `musica.volume` (0 a 1) |
 | Efeitos sonoros | `efeitos.ligados` |
@@ -39,6 +39,14 @@ Quase tudo fica em **`data/meta.js`**, com comentários:
 > **Quando juntar dinheiro:** mude só `meta.arrecadado`, em centavos (R$ 150 = `15000`). O que entrar pelo Pix do site é somado sozinho: não some de novo. Com zero, a trilha começa vazia e o Arthur não diz que já avançou.
 
 O texto de abertura (`index.html`), a imagem do banner e as imagens `palco-*.webp` citam o Galaxy Tab S10 Lite. Ao trocar de meta, atualize também esses arquivos.
+
+### Mural de quem ajudou
+
+Quem apoia pode escrever um nome ou apelido na tela do Pix, ou escolher aparecer como Anônimo. A pessoa entra no mural sozinha quando o Pix cai. O servidor verifica cada nome, e o impróprio aparece como "Anônimo". O mural mostra todo mundo, sem limite, junto com os nomes de `apoiadores` em `data/meta.js`.
+
+Para corrigir ou tirar alguém existe uma página com senha, a `/painel` do servidor.
+
+Não escreva o mesmo nome nos dois lugares, ou ele aparece duas vezes.
 
 ## Estrutura
 

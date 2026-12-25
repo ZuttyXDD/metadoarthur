@@ -3,12 +3,13 @@
    O texto e a meta vêm de data/meta.js. O total do Pix vem do servidor.
 
    Três modos:
-     fechado  nada é cobrado; a página só mostra a prévia
+     fechado  ninguém paga; o total e o mural continuam aparecendo
      aberto   apoio.aberto = true em data/meta.js, com o servidor em Produção
-     teste    endereço com ?pix=teste, com o servidor em Homologação
+     teste    endereço com ?pix=teste, só com o servidor em Homologação
 
-   O servidor diz em que ambiente está. Se não combinar com o modo, os apoios
-   ficam fechados: código de teste nunca aparece como se fosse de verdade.
+   O servidor diz em que ambiente está. Se ele estiver em teste e a página não,
+   os apoios ficam fechados e nada do que é teste aparece. Com o servidor em
+   Produção, ?pix=teste não faz efeito nenhum.
 
    Regra de segurança: nenhuma chave, certificado ou credencial entra aqui.
    O navegador só pede; quem fala com o Efí Bank é o servidor.
@@ -20,7 +21,7 @@ MDA.servicos = (function () {
   'use strict';
   var D = window.MDA_DADOS, A = D.apoio, C = window.MDA_CONFIG, api = C.api !== undefined ? C.api : A.servidor || null;
   var modo = !api ? 'fechado' : /[?&]pix=teste(&|$)/.test(location.search) ? 'teste' : A.aberto ? 'aberto' : 'fechado';
-  var doPix = 0, carregou = modo === 'fechado', falhou = false;
+  var doPix = 0, carregou = !api, falhou = false, confia = false;     // confia = o ambiente do servidor combina com o da página
 
   function pedir(caminho, op) {
     var corta = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (corta) corta.abort(); }, 25000);
@@ -36,15 +37,16 @@ MDA.servicos = (function () {
     p = m.valor > 0 ? Math.max(0, m.arrecadado / m.valor) : 0;
     return Object.assign(m, { fracao: Math.min(1, p), porcento: Math.floor(p * 100 + 1e-9), porBarra: m.valor / m.barras, falta: Math.max(0, m.valor - m.arrecadado) });
   }
-  function fechar() { modo = 'fechado'; doPix = 0; carregou = true; falhou = false; MDA.base.emitir('meta:mudou'); }
+  function fechar() { modo = 'fechado'; doPix = 0; carregou = true; falhou = confia = false; MDA.base.emitir('meta:mudou'); }
 
   /* Busca no servidor quanto já entrou por Pix. Nunca soma nada no navegador. */
   function atualizar() {
-    if (modo === 'fechado') return Promise.resolve(preparar());
+    if (!api) return Promise.resolve(preparar());
     return pedir('/meta').then(function (r) {
       if (!Number.isInteger(r.arrecadado) || r.arrecadado < 0 || typeof r.arrecadadoDemonstracao !== 'boolean') throw new Error('Total estranho');
-      if (r.arrecadadoDemonstracao !== (modo === 'teste')) { fechar(); return preparar(); }
-      var novo = r.arrecadado !== doPix || !carregou || falhou; doPix = r.arrecadado; carregou = true; falhou = false;
+      if (r.arrecadadoDemonstracao && modo !== 'teste') { fechar(); return preparar(); }
+      var era = modo; if (!r.arrecadadoDemonstracao && modo === 'teste') modo = A.aberto ? 'aberto' : 'fechado'; confia = true;
+      var novo = era !== modo || r.arrecadado !== doPix || !carregou || falhou; doPix = r.arrecadado; carregou = true; falhou = false;
       if (novo) MDA.base.emitir('meta:mudou'); return preparar();
     }).catch(function () { if (!carregou && !falhou) { falhou = true; MDA.base.emitir('meta:mudou'); } return preparar(); });
   }
@@ -54,8 +56,18 @@ MDA.servicos = (function () {
     /* true enquanto o total do Pix não puder ser mostrado com certeza */
     get totalIncerto() { return falhou; },
     metaLocal: preparar,
-    /* nomes de quem autorizou, escritos à mão em data/meta.js; o Pix não traz nome nenhum para o site */
-    apoiadores: function () { return Promise.resolve(D.apoiadores); },
+    /* Todo mundo do mural: os nomes escritos em data/meta.js e os de quem apoiou e quis aparecer, vindos do servidor.
+       completo = false quando o servidor não respondeu e pode faltar gente. */
+    apoiadores: function () {
+      var daqui = D.apoiadores.slice(); if (!api) return Promise.resolve({ nomes: daqui, completo: true });
+      return atualizar().then(function () {
+        if (!confia) return { nomes: daqui, completo: !falhou };
+        return pedir('/apoiadores').then(function (l) { if (!Array.isArray(l)) throw new Error('Mural estranho'); return { nomes: daqui.concat(l.filter(function (x) { return x && typeof x.nome === 'string'; })), completo: true }; });
+      }).catch(function () { return { nomes: daqui, completo: false }; });
+    },
+    /* Entra no mural com o nome escrito ou, sem nome, como "Anônimo". Vale quando o Pix cai.
+       O servidor verifica o nome: se for impróprio, a pessoa aparece como "Anônimo". */
+    pedirMural: function (id, nome) { return pedir('/apoios/' + id + '/mural', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nome === null ? { anonimo: true } : { nome: nome }) }).then(function (r) { return r.mural; }); },
     atualizar: atualizar,
     /* Cria a cobrança no servidor. Fechado, a resposta honesta é "indisponível": nada é cobrado nem simulado. */
     apoiar: function (centavos) {

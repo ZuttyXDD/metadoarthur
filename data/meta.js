@@ -60,7 +60,8 @@ window.MDA_DADOS = {
   ],
 
   /* --------------------------------------------------------- apoiadores */
-  /* Só entra quem autorizar: { nome: 'Nome escolhido pela pessoa', ano: 2027 } */
+  /* Quem apoia com Pix e quer aparecer entra no mural sozinho: não precisa escrever aqui.
+     Para pôr alguém à mão, só com autorização: { nome: 'Nome escolhido pela pessoa', ano: 2027 } */
   apoiadores: [],
 
   /* ------------------------------------------------------------ contato */

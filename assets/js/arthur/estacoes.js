@@ -70,6 +70,8 @@ MDA.estacoes = (function () {
     if (!ativa) return;
     var r = ativa.el.getBoundingClientRect(), c = r.left + r.width / 2, meio = balao.offsetWidth / 2, m = 12, larg = document.documentElement.clientWidth, dx = 0;
     if (c - meio < m) dx = m - (c - meio); else if (c + meio > larg - m) dx = larg - m - (c + meio);
+    var tx = innerWidth > 760 && innerWidth / innerHeight >= .82 && ativa.el.parentNode.querySelector('.inicio__texto > p');
+    if (tx) { var g = document.createRange(); g.selectNodeContents(tx); dx = Math.max(dx, g.getBoundingClientRect().right + 12 - (c - meio)); }   // na abertura, não cobre o texto ao lado
     dx = clamp(dx, -(meio - 26), meio - 26);                          // o bico continua apontando para ele
     balao.style.setProperty('--dx', Math.round(dx) + 'px');
   }
