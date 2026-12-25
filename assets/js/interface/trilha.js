@@ -12,15 +12,24 @@ MDA.trilha = (function () {
   function iniciar() {
     var raiz = B.$('.trilha'); if (!raiz) return;
     var barra = B.$('#barra'), cv = B.$('canvas', barra), x = cv.getContext('2d'), placa = B.$('.placa'), est = B.$('.estacao', raiz), m = MDA.servicos.metaLocal();
-    var n = m.barras, bs = [], W = 0, H = 0, d = 1, i, feito = false, pos = 0, fim = 0, andar = null, vis = false, cocega = 0, bd = [0, 0, 0, 0, 0, 0], quieto = 0, posA = -1, yA = B.M(0), entrou = false;
+    var n = m.barras, bs = [], W = 0, H = 0, d = 1, i, feito = false, pos = 0, fim = 0, andar = null, vis = false, cocega = 0, bd = [0, 0, 0, 0, 0, 0], quieto = 0, posA = -1, yA = B.M(0), entrou = false, parou = 0;   // parou = fração até onde ele já andou
     for (i = 0; i < n; i++) bs.push({ h: B.M(0), luz: 0, on: false });
-    var total = m.arrecadado / m.porBarra;                                       // barrinhas acesas, com fração
-    barra.setAttribute('aria-valuenow', m.porcento); barra.setAttribute('aria-valuetext', m.porcento + '%: ' + B.reais(m.arrecadado, true) + ' de ' + B.reais(m.valor, true) + (m.arrecadadoDemonstracao ? ', valor de demonstração' : ''));
-    if (m.arrecadado <= 0) MDA.dialogos.contextos.progresso.falas = ['progress_2'];  // sem avanço ainda: ele não diz que avançou
+    var total = 0;                                                               // barrinhas acesas, com fração
+    function contar() {
+      var c = MDA.dialogos.contextos.progresso; m = MDA.servicos.metaLocal(); total = m.arrecadado / m.porBarra; fim = Math.max(0, m.fracao) * W; quieto = 0;
+      barra.setAttribute('aria-valuenow', m.porcento); barra.setAttribute('aria-valuetext', m.porcento + '%: ' + B.reais(m.arrecadado, true) + ' de ' + B.reais(m.valor, true) + (m.arrecadadoDemonstracao ? ', valor de demonstração' : ''));
+      c.falas = m.arrecadado > 0 ? ['progress', 'progress_2'] : ['progress_2']; c.saco = [];   // sem avanço ainda, ele não diz que avançou
+    }
+    contar();
+    /* entrou dinheiro com a página aberta: ele anda o pedaço que falta (agora, ou quando voltar à trilha) */
+    B.ouvir('meta:mudou', function () {
+      contar(); if (!feito || !W) return; if (B.pref.reduzir || fim - pos < 12) { pos = fim; parou = m.fracao; return; }
+      feito = false; var E = MDA.estacoes; if (E.ativa && E.ativa.nome === 'progresso' && E.estado === 'aqui') partir(true);
+    });
 
     function medir() {
       var r = barra.getBoundingClientRect(); W = r.width; H = r.height; d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * d); cv.height = Math.round((H + SOBRA) * d);
-      fim = Math.max(0, Math.min(1, m.fracao)) * W; if (feito || !andar) pos = feito ? fim : 0; quieto = 0;
+      fim = Math.max(0, m.fracao) * W; if (feito || !andar) pos = feito ? fim : Math.min(parou, m.fracao) * W; quieto = 0;
     }
     function altura(px) { var u = px / W * n; return H * (.66 + .15 * Math.sin(u * .34 + .5) + .07 * Math.sin(u * .87)); }
     function cor(l, u) { return l > .01 ? N.mix('#E3D9F7', N.mix('#8E7BC8', '#4B3278', Math.min(1, Math.round(u * 24) / 24)), Math.round(l * 16) / 16) : '#E3D9F7'; }
@@ -30,7 +39,7 @@ MDA.trilha = (function () {
       var E = MDA.estacoes, aqui = E.ativa && E.ativa.nome === 'progresso', eu = E.arthur, passo = W / n, i, falando = MDA.voz.falando;
       if (andar) {
         pos += andar.v * dt;
-        if (pos >= fim) { pos = fim; andar = null; feito = true; B.emitir('trilha:chegou'); eu.andando = null; eu.pes = 1; eu.yawAlvo = 0; eu.sentir('encantado', 2.2, ['brilho']); if (!B.pref.reduzir) eu.gesto('comemorar', 2); setTimeout(function () { if (E.ativa && E.ativa.nome === 'progresso' && !MDA.voz.falando) MDA.dialogos.disparar('progresso', true); }, 1300); }
+        if (pos >= fim) { pos = fim; andar = null; feito = true; parou = m.fracao; B.emitir('trilha:chegou'); eu.andando = null; eu.pes = 1; eu.yawAlvo = 0; eu.sentir('encantado', 2.2, ['brilho']); if (!B.pref.reduzir) eu.gesto('comemorar', 2); setTimeout(function () { if (E.ativa && E.ativa.nome === 'progresso' && !MDA.voz.falando) MDA.dialogos.disparar('progresso', true); }, 1300); }
       }
       if (falando && aqui) MDA.voz.bandas(bd); else for (i = 0; i < 6; i++) bd[i] = 0;
       var acesas = feito ? total : pos / passo, p = B.ponteiro, r = null, mexe = false;
@@ -65,19 +74,23 @@ MDA.trilha = (function () {
     new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis) { quieto = 0; entrou = true; } }, { rootMargin: '60px' }).observe(raiz);
     if (window.ResizeObserver) new ResizeObserver(medir).observe(barra); else addEventListener('resize', medir); medir();
 
+    function pronta() { feito = true; pos = fim; parou = m.fracao; quieto = 0; }
+    var espera = 0;
+    function partir(calado) {
+      var eu = MDA.estacoes.arthur; if (!calado) MDA.dialogos.disparar('meta', true);
+      clearInterval(espera); espera = setInterval(function () {
+        if (!MDA.estacoes.ativa || MDA.estacoes.ativa.nome !== 'progresso') { clearInterval(espera); pronta(); return; }
+        if (MDA.voz.falando) return; clearInterval(espera);
+        var esc = MDA.estacoes.ativa.esc, passada = 1.6 * 157 * esc, v = Math.max(110, Math.min((fim - pos) / 1.7, passada * 1.75));
+        andar = { v: v }; eu.pararGestos(); eu.andando = { dir: 1, ritmo: v / passada, w: 0 }; eu.yawAlvo = 42; eu.sentir('feliz', 20);
+      }, 160);
+    }
     MDA.estacoes.gancho('progresso', {
-      aoPousar: function (eu) {
-        if (B.pref.reduzir || feito || fim < 12) { feito = true; pos = fim; return; }          // segue a fala normal da seção
-        MDA.dialogos.disparar('meta', true);
-        var espera = setInterval(function () {
-          if (!MDA.estacoes.ativa || MDA.estacoes.ativa.nome !== 'progresso') { clearInterval(espera); feito = true; pos = fim; return; }
-          if (MDA.voz.falando) return; clearInterval(espera);
-          var esc = MDA.estacoes.ativa.esc, passada = 1.6 * 157 * esc, v = Math.max(110, Math.min(fim / 1.7, passada * 1.75));
-          andar = { v: v }; eu.pararGestos(); eu.andando = { dir: 1, ritmo: v / passada, w: 0 }; eu.yawAlvo = 42; eu.sentir('feliz', 20);
-        }, 160);
-        return false;
+      aoPousar: function () {
+        if (B.pref.reduzir || feito || fim - pos < 12) { pronta(); return; }                    // segue a fala normal da seção
+        partir(parou > 0); return false;
       },
-      aoSair: function () { if (andar) { andar = null; MDA.estacoes.arthur.andando = null; MDA.estacoes.arthur.yawAlvo = 0; } if (entrou) { feito = true; pos = fim; quieto = 0; } }
+      aoSair: function () { if (andar) { andar = null; MDA.estacoes.arthur.andando = null; MDA.estacoes.arthur.yawAlvo = 0; } if (entrou) pronta(); }
     });
   }
   return { iniciar: iniciar };

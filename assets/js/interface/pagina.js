@@ -95,13 +95,22 @@ MDA.pagina = (function () {
     };
     $$('[data-campo]').forEach(function (el) { var k = el.getAttribute('data-campo'); if (v[k] !== undefined) el.textContent = v[k]; });
     $$('[data-demonstracao]').forEach(function (el) { el.hidden = !m.arrecadadoDemonstracao; });
-    $$('[data-acesas]').forEach(function (el) { if (v.acesas > 0) return; el.textContent = m.arrecadado > 0 ? 'A primeira de ' + m.barras + ' já começou a acender' : 'São ' + m.barras + ' no total, e a primeira ainda vai acender'; });
+    $$('[data-acesas]').forEach(function (el) {
+      if (v.acesas <= 0) { el.textContent = m.arrecadado > 0 ? 'A primeira de ' + m.barras + ' já começou a acender' : 'São ' + m.barras + ' no total, e a primeira ainda vai acender'; return; }
+      var s = document.createElement('strong'); s.textContent = Math.min(v.acesas, m.barras) + ' de ' + m.barras; el.textContent = v.acesas > 1 ? 'Já são ' : 'Já é ';
+      el.appendChild(s); el.appendChild(document.createTextNode((v.acesas > 1 ? ' acesas' : ' acesa') + (m.arrecadadoDemonstracao ? ', como demonstração' : '')));
+    });
+    /* trechos que mudam conforme os apoios estão fechados, abertos ou em teste */
+    var modo = MDA.servicos.modo; $$('[data-se]').forEach(function (el) { var q = el.getAttribute('data-se'); el.hidden = !(q === modo || (q === 'aberto' && modo === 'teste')); });
+    $$('[data-total-incerto]').forEach(function (el) { el.hidden = !MDA.servicos.totalIncerto; });
     var mail = D.contato && D.contato.email;
     $$('[data-contato]').forEach(function (el) {
       el.textContent = ''; if (mail) { var a = document.createElement('a'); a.href = 'mailto:' + mail; a.textContent = mail; el.appendChild(a); } else el.textContent = 'O contato ainda não foi publicado.';
     });
     return m;
   }
-  function iniciar() { campos(); cabecalho(); som(); entradas(); divisas(); luz(); }
+  /* faixa fixa no modo de teste, para ninguém confundir com pagamento de verdade */
+  function faixa() { if (MDA.servicos.modo !== 'teste' || !$('#pix')) return; var p = document.createElement('p'); p.className = 'faixa-teste'; p.textContent = 'Modo de teste, sem dinheiro de verdade'; $('main').appendChild(p); function ver() { p.hidden = MDA.servicos.modo !== 'teste' || !$('#pix').hidden; } B.ouvir('meta:mudou', ver); B.ouvir('pix:tela', ver); }   // a tela do Pix tem o próprio aviso
+  function iniciar() { campos(); B.ouvir('meta:mudou', campos); faixa(); cabecalho(); som(); entradas(); divisas(); luz(); }
   return { iniciar: iniciar };
 })();

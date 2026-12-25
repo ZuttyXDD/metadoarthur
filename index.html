@@ -11,8 +11,8 @@
 <meta property="og:site_name" content="Meta do Arthur">
 <meta property="og:title" content="Meta do Arthur: rumo ao Galaxy Tab S10 Lite">
 <meta property="og:description" content="Todo ano o Arthur escolhe uma meta. Acompanhe a deste ano, veja quanto falta e saiba como os apoios vão funcionar.">
-<meta property="og:url" content="https://metadoarthur.com.br/">
-<meta property="og:image" content="https://metadoarthur.com.br/assets/img/banner-social.jpg">
+<meta property="og:url" content="https://metasdoarthur.com.br/">
+<meta property="og:image" content="https://metasdoarthur.com.br/assets/img/banner-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Arthur em cima de uma barra branca, com um tablet flutuando no topo da subida">
@@ -23,8 +23,8 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/inicio.css">
+<link rel="stylesheet" href="assets/css/base.css?v=202612251856">
+<link rel="stylesheet" href="assets/css/inicio.css?v=202612251856">
 <link rel="preload" as="image" href="assets/img/palco-largo.webp" media="(min-aspect-ratio: 82/100)">
 <link rel="preload" as="image" href="assets/img/palco-alto.webp" media="(max-aspect-ratio: 82/100)">
 <script>document.documentElement.classList.add('js')</script>
@@ -90,20 +90,20 @@
         <h2 id="titulo-meta" data-campo="nome" data-arthur-alvo>Galaxy Tab S10 Lite</h2>
         <p data-campo="descricao">Um tablet para desenhar, estudar e criar em qualquer lugar. Vem com caneta S Pen e capa.</p>
         <dl class="contas">
-          <div><dt>Arrecadado</dt><dd><span data-campo="arrecadado">R$ 0</span><small data-demonstracao hidden>Valor de demonstração, ainda não é dinheiro de verdade.</small></dd></div>
+          <div><dt>Arrecadado</dt><dd><span data-campo="arrecadado">R$ 0</span><small data-demonstracao hidden>Valor de demonstração, ainda não é dinheiro de verdade.</small><small data-total-incerto hidden>O total do Pix não carregou agora. Pode ser maior que este.</small></dd></div>
           <div><dt>Meta de <span data-campo="ano">2027</span></dt><dd data-campo="valor">R$ 2.300</dd></div>
           <div><dt>Falta</dt><dd data-campo="falta">R$ 2.300</dd></div>
         </dl>
         <p class="preco" data-preco hidden></p>
       </div>
     </div>
-    <div class="trilha">
+    <div class="trilha" id="progresso">
       <div class="trilha__cena">
-      <div class="trilha__barras" id="barra" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="36" data-arthur="feliz"><canvas aria-hidden="true"></canvas></div>
+      <div class="trilha__barras" id="barra" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-arthur="feliz"><canvas aria-hidden="true"></canvas></div>
       <span class="placa" aria-hidden="true">0%</span>
       <div class="estacao" data-estacao="progresso" data-contexto="progresso"></div>
       </div>
-      <div class="trilha__pe"><p>Cada barrinha vale <strong data-campo="porBarra">R$ 50</strong>. <span data-acesas>Já são <strong><span data-campo="acesas">0</span> de <span data-campo="barras">46</span></strong> acesas<span data-demonstracao hidden>, como demonstração</span></span>.</p><p>No fim da trilha: <strong data-campo="valor">R$ 2.300</strong></p></div>
+      <div class="trilha__pe"><p>Cada barrinha vale <strong data-campo="porBarra">R$ 50</strong>. <span data-acesas>São 46 no total, e a primeira ainda vai acender</span>.</p><p>No fim da trilha: <strong data-campo="valor">R$ 2.300</strong></p></div>
     </div>
   </div>
   <div class="divisa" style="color:var(--roxo)" aria-hidden="true"></div>
@@ -114,7 +114,10 @@
   <div class="miolo apoiar__linha">
     <div>
       <h2 id="titulo-apoiar" class="linhas"><span><span>Como apoiar</span></span></h2>
-      <p class="apoiar__intro">Os apoios ainda não abriram. Dá para escolher um valor e ver quantas barrinhas ele vai acender quando abrirem.</p>
+      <div class="apoiar__intro-linha">
+        <p class="apoiar__intro" data-se="fechado" hidden>Os apoios ainda não abriram. Dá para escolher um valor e ver quantas barrinhas ele vai acender quando abrirem.</p>
+        <p class="apoiar__intro" data-se="aberto">Escolha um valor, pague com Pix e veja a barra subir aqui mesmo.</p>
+      </div>
       <form class="form" id="form-apoio" novalidate>
         <fieldset><legend>Escolha um valor</legend><div class="valores"></div></fieldset>
         <div class="outro"><label for="valor-livre">Outro valor</label>
@@ -124,9 +127,38 @@
         <div class="previa"><div class="previa__barras" aria-hidden="true"></div><p aria-live="polite"></p></div>
         <button class="tecla tecla--clara" type="submit" data-arthur="surpresa">Apoiar a meta</button>
         <p class="aviso" id="aviso-apoio" role="status" hidden></p>
+        <p class="form__nota" data-se="aberto">É um presente para a meta, sem nada em troca. Se você é menor de idade, peça antes a um responsável.</p>
       </form>
+      <div class="pix" id="pix" role="group" aria-labelledby="pix-titulo" hidden>
+        <p class="pix__teste" data-se="teste" hidden>Modo de teste. Este código não é um Pix de verdade e nada é cobrado. Até R$ 10, o pagamento de teste é confirmado sozinho em cerca de um minuto.</p>
+        <h3 id="pix-titulo" tabindex="-1">Pix</h3>
+        <div data-pix="aguardando">
+          <p class="pix__prazo"></p>
+          <div class="pix__corpo">
+            <div class="pix__qr" role="img" aria-label="QR Code do Pix"></div>
+            <div class="pix__lado">
+              <label for="pix-codigo">Pix copia e cola</label>
+              <input id="pix-codigo" type="text" readonly spellcheck="false" autocomplete="off">
+              <button class="tecla" id="pix-copiar" type="button" data-arthur="feliz">Copiar código</button>
+              <ol class="pix__como"><li>Abra o Pix no app do seu banco.</li><li>Leia o QR Code ou cole o código.</li><li>Confira o valor e confirme. Quem recebe é o responsável pela conta do Arthur.</li></ol>
+            </div>
+          </div>
+          <p class="pix__espera" data-espera><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="pix-situacao" role="status"></span></p>
+          <button class="pix__voltar" type="button" data-pix-voltar>Escolher outro valor</button>
+        </div>
+        <div data-pix="pago" hidden>
+          <p class="pix__valeu" role="status"></p>
+          <div class="previa__barras pix__barras" aria-hidden="true"></div>
+          <p class="pix__total"></p>
+          <div class="pix__acoes"><a class="tecla" href="#progresso" data-arthur="encantado">Ver a barra subir</a><button class="pix__voltar" type="button" data-pix-voltar>Apoiar de novo</button></div>
+        </div>
+        <div data-pix="expirado" hidden>
+          <p>Nada foi cobrado. Se você pagou bem no finzinho, o valor entra na barra sozinho em alguns minutos.</p>
+          <div class="pix__acoes"><button class="tecla" type="button" data-pix-voltar>Gerar outro Pix</button></div>
+        </div>
+      </div>
       <div class="passos">
-        <h3>Como vai funcionar</h3>
+        <h3><span data-se="fechado" hidden>Como vai funcionar</span><span data-se="aberto">Como funciona</span></h3>
         <ol class="surge"><li>Você escolhe quanto quer dar, sem valor certo.</li><li>Paga com Pix, sem criar conta no site.</li><li>As barrinhas acendem e o Arthur sobe a trilha.</li></ol>
       </div>
     </div>
@@ -157,7 +189,7 @@
   <div class="miolo mural__linha">
     <div>
       <h2 id="titulo-mural" class="linhas"><span><span>Mural de quem</span></span> <span><span>ajudou</span></span></h2>
-      <p data-mural-vazio>O mural está vazio porque os apoios ainda não abriram. Quando abrirem, só aparece aqui quem autorizar o próprio nome.</p>
+      <p data-mural-vazio><span data-se="fechado" hidden>O mural está vazio porque os apoios ainda não abriram. Quando abrirem, só</span><span data-se="aberto">O mural está vazio por enquanto. Só</span> aparece aqui quem autorizar o próprio nome.</p>
       <p data-mural-cheio hidden>Obrigado a cada pessoa deste mural. Só aparece aqui quem autorizou o próprio nome.</p>
       <a class="elo" href="pages/apoiadores.html" data-arthur="curioso">Ver a página do mural</a>
     </div>
@@ -198,31 +230,32 @@
         </ul>
       </div>
     </div>
-    <div class="miolo rodape__nota"><p>Os pagamentos ainda não estão disponíveis neste site. Galaxy Tab S10 Lite é uma marca da Samsung, e Nintendo Switch 2, da Nintendo. As empresas não participam deste projeto.</p></div>
+    <div class="miolo rodape__nota"><p><span data-se="fechado" hidden>Os pagamentos ainda não estão disponíveis neste site. </span>Galaxy Tab S10 Lite é uma marca da Samsung, e Nintendo Switch 2, da Nintendo. As empresas não participam deste projeto.</p></div>
   </div>
 </footer>
 <noscript><style>.troca,.form,.som-caixa,.acoes button{display:none!important}</style></noscript>
-<script defer src="data/meta.js"></script>
-<script defer src="assets/js/base.js"></script>
-<script defer src="assets/js/servicos.js"></script>
-<script defer src="assets/js/arthur/nucleo.js"></script>
-<script defer src="assets/js/arthur/cabelo.js"></script>
-<script defer src="assets/js/arthur/rig.js"></script>
-<script defer src="assets/js/arthur/dados.js"></script>
-<script defer src="assets/js/arthur/movimento.js"></script>
-<script defer src="assets/js/arthur/falas-dados.js"></script>
-<script defer src="assets/js/arthur/voz.js"></script>
-<script defer src="assets/js/arthur/dialogos.js"></script>
-<script defer src="assets/js/arthur/cerebro.js"></script>
-<script defer src="assets/js/arthur/estacoes.js"></script>
-<script defer src="assets/js/cena3d/gerente.js"></script>
-<script defer src="assets/js/cena3d/pecas.js"></script>
-<script defer src="assets/js/cena3d/cenas.js"></script>
-<script defer src="assets/js/interface/sons.js"></script>
-<script defer src="assets/js/interface/pagina.js"></script>
-<script defer src="assets/js/interface/trilha.js"></script>
-<script defer src="assets/js/interface/apoio.js"></script>
-<script defer src="assets/js/interface/album.js"></script>
-<script defer src="assets/js/principal.js"></script>
+<script defer src="data/meta.js?v=202612251856"></script>
+<script defer src="assets/js/base.js?v=202612251856"></script>
+<script defer src="assets/js/servicos.js?v=202612251856"></script>
+<script defer src="assets/js/arthur/nucleo.js?v=202612251856"></script>
+<script defer src="assets/js/arthur/cabelo.js?v=202612251856"></script>
+<script defer src="assets/js/arthur/rig.js?v=202612251856"></script>
+<script defer src="assets/js/arthur/dados.js?v=202612251856"></script>
+<script defer src="assets/js/arthur/movimento.js?v=202612251856"></script>
+<script defer src="assets/js/arthur/falas-dados.js?v=202612251856"></script>
+<script defer src="assets/js/arthur/voz.js?v=202612251856"></script>
+<script defer src="assets/js/arthur/dialogos.js?v=202612251856"></script>
+<script defer src="assets/js/arthur/cerebro.js?v=202612251856"></script>
+<script defer src="assets/js/arthur/estacoes.js?v=202612251856"></script>
+<script defer src="assets/js/cena3d/gerente.js?v=202612251856"></script>
+<script defer src="assets/js/cena3d/pecas.js?v=202612251856"></script>
+<script defer src="assets/js/cena3d/cenas.js?v=202612251856"></script>
+<script defer src="assets/js/interface/sons.js?v=202612251856"></script>
+<script defer src="assets/js/interface/pagina.js?v=202612251856"></script>
+<script defer src="assets/js/interface/trilha.js?v=202612251856"></script>
+<script defer src="assets/js/interface/apoio.js?v=202612251856"></script>
+<script defer src="assets/js/interface/pix.js?v=202612251856"></script>
+<script defer src="assets/js/interface/album.js?v=202612251856"></script>
+<script defer src="assets/js/principal.js?v=202612251856"></script>
 </body>
 </html>

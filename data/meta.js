@@ -12,7 +12,8 @@ window.MDA_DADOS = {
     descricao: 'Um tablet para desenhar, estudar e criar em qualquer lugar. Vem com caneta S Pen e capa.',
     valor: 230000,
 
-    /* Quanto já foi juntado, em centavos: R$ 150 = 15000. A barra, a porcentagem e o tablet seguem este número.
+    /* Quanto já foi juntado FORA do Pix do site (mesada, dinheiro na mão), em centavos: R$ 150 = 15000.
+       O que entra pelo Pix do site é somado sozinho pelo servidor. Não some aqui de novo.
        arrecadadoDemonstracao: true mostra um aviso de que o valor é só de demonstração. */
     arrecadado: 0,
     arrecadadoDemonstracao: false,
@@ -33,9 +34,10 @@ window.MDA_DADOS = {
 
   /* -------------------------------------------------------------- apoio */
   apoio: {
-    aberto: false,                                   // vira true quando o Pix estiver integrado
+    aberto: true,                                    // false fecha os apoios. Só abre de fato com o servidor em Produção
+    servidor: 'https://meta-do-arthur.tutu18417.workers.dev',   // endereço público, sem senha nenhuma
     sugestoes: [1000, 2500, 5000, 10000, 20000],
-    minimo: 100,
+    minimo: 500,                                     // em centavos: R$ 5. O servidor do Pix precisa conferir o mesmo valor
     maximo: 230000
   },
 

@@ -45,6 +45,9 @@ MDA.album = (function () {
       antes.forEach(function (h) { ul.appendChild(figurinha(h, false)); }); ul.appendChild(figurinha(Object.assign({ exemplo: false }, m), true));
       for (i = 1; (antes.length + i) % 4; i++) ul.appendChild(vaga(m.ano + i));
     });
+    B.ouvir('meta:mudou', function () {
+      B.$$('.figurinha--atual').forEach(function (li) { if (!li.contains(document.activeElement) && !li.querySelector('[aria-pressed=true]')) li.parentNode.replaceChild(figurinha(Object.assign({ exemplo: false }, MDA.servicos.metaLocal()), true), li); });
+    });
     B.$$('[data-tem-exemplo]').forEach(function (e) { e.hidden = !D.historico.some(function (h) { return h.exemplo; }); });
     MDA.servicos.apoiadores().then(function (l) {
       B.$$('.tijolos').forEach(function (ul) {

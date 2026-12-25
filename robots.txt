@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://metadoarthur.com.br/sitemap.xml
+Sitemap: https://metasdoarthur.com.br/sitemap.xml

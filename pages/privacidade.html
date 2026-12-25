@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacidade | Meta do Arthur</title>
-<meta name="description" content="O que este site guarda, o que não guarda e o que muda quando os apoios abrirem.">
+<meta name="description" content="O que este site guarda, o que não guarda e o que acontece com os dados de quem apoia com Pix.">
 <meta name="theme-color" content="#4B3278">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Meta do Arthur">
 <meta property="og:title" content="Privacidade | Meta do Arthur">
-<meta property="og:description" content="O que este site guarda, o que não guarda e o que muda quando os apoios abrirem.">
-<meta property="og:url" content="https://metadoarthur.com.br/pages/privacidade.html">
-<meta property="og:image" content="https://metadoarthur.com.br/assets/img/banner-social.jpg">
+<meta property="og:description" content="O que este site guarda, o que não guarda e o que acontece com os dados de quem apoia com Pix.">
+<meta property="og:url" content="https://metasdoarthur.com.br/pages/privacidade.html">
+<meta property="og:image" content="https://metasdoarthur.com.br/assets/img/banner-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Arthur em cima de uma barra branca, com um tablet flutuando no topo da subida">
@@ -23,7 +23,7 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/base.css?v=202612251856">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -52,24 +52,32 @@
 <main id="conteudo">
 <section class="capa escuro" data-luz>
   <div class="miolo capa__linha">
-    <div class="capa__texto"><h1 class="linhas"><span><span>Privacidade</span></span></h1><p>O que este site guarda, o que ele não guarda e o que vai mudar quando os apoios abrirem.</p></div>
+    <div class="capa__texto"><h1 class="linhas"><span><span>Privacidade</span></span></h1><p>O que este site guarda, o que ele não guarda e o que acontece quando alguém apoia com Pix.</p></div>
     <div class="estacao" data-estacao="capa" data-contexto="privacidade"></div>
   </div>
   <div class="divisa" aria-hidden="true"></div>
 </section>
 <section class="corpo">
   <div class="miolo prosa">
-    <h2>Hoje, o site não coleta dados pessoais</h2>
-    <p>Não há cadastro, anúncio, contador de visitas nem cookie de rastreamento. O valor que você digita em “Como apoiar” não sai do seu aparelho.</p>
+    <h2>O site não pede seus dados</h2>
+    <p>Não há cadastro, anúncio, contador de visitas nem cookie de rastreamento. O site não pede seu nome, CPF, telefone nem e-mail.</p>
     <h2>O que fica guardado no seu navegador</h2>
-    <p>Algumas anotações pequenas, que só este site lê e que nunca são enviadas:</p>
-    <ul><li>se você ligou ou desligou a voz, a música ou os efeitos, para lembrar na próxima visita;</li><li>se você já esteve aqui, para ele dizer que você voltou;</li><li>em que ponto a música parou, só até você fechar a aba.</li></ul>
+    <p>Algumas anotações pequenas, que só este site lê:</p>
+    <ul><li>se você ligou ou desligou a voz, a música ou os efeitos, para lembrar na próxima visita;</li><li>se você já esteve aqui, para ele dizer que você voltou;</li><li>em que ponto a música parou, só até você fechar a aba;</li><li>o número do Pix que você acabou de gerar, até ele ser pago, vencer ou você fechar a aba.</li></ul>
     <p>Para apagar, limpe os dados do site nas configurações do navegador.</p>
-    <h2>Hospedagem</h2>
-    <p>O site é publicado no GitHub Pages. O GitHub pode registrar o endereço IP de quem acessa, por segurança, conforme a política de privacidade dele. Fontes, imagens, sons e modelos 3D vêm do próprio site, sem pedidos a outras empresas.</p>
-    <h2>Quando os apoios abrirem</h2>
-    <p>Esta página será atualizada antes disso, dizendo quais dados o pagamento por Pix usa, quem os recebe e por quanto tempo ficam guardados. O pagamento será processado em um servidor, nunca dentro do seu navegador.</p>
-    <p>O mural de apoiadores só mostrará nomes de quem autorizar, e será possível pedir a retirada.</p>
+    <h2>Quando você apoia com Pix</h2>
+    <p data-se="fechado" hidden>Os apoios ainda não abriram, e nenhum pagamento é criado. Quando abrirem, vai funcionar assim:</p>
+    <ul>
+      <li><strong>O site envia só o valor</strong> que você escolheu para o servidor da Meta do Arthur, e recebe de volta o QR Code.</li>
+      <li><strong>O servidor guarda</strong> o valor, a data, a situação do Pix e os números que o identificam. É com isso que a barra sobe. Seu nome e seu CPF não são guardados nele nem aparecem no site.</li>
+      <li><strong>Quem processa o pagamento é o Efí Bank.</strong> Como em qualquer Pix, o Efí e o seu banco recebem os seus dados, e o seu nome aparece no extrato do responsável pela conta que recebe.</li>
+      <li><strong>Pix gerado e não pago</strong> é apagado do servidor cerca de 30 dias depois. O que foi pago fica guardado enquanto a meta existir, porque o total é a soma desses pagamentos.</li>
+    </ul>
+    <p>Se algo der errado com um pagamento, ou se quiser saber o que ficou guardado, escreva para o contato no fim desta página.</p>
+    <h2>Nomes no mural</h2>
+    <p>O mural de apoiadores só mostra quem autorizar, com o nome que a pessoa escolher. Para sair dele, basta pedir.</p>
+    <h2>Quem hospeda</h2>
+    <p>As páginas ficam no GitHub Pages, e o servidor do Pix, no Cloudflare e na Vercel. O GitHub e o Cloudflare podem registrar o endereço IP e o horário de quem acessa, por segurança, conforme a política de privacidade de cada um. Fontes, imagens, sons e modelos 3D vêm do próprio site.</p>
     <h2>Contato</h2>
     <p data-contato>Ligue o JavaScript do navegador para ver o e-mail.</p>
     <p>Se você escrever, quem cuida do site recebe a mensagem e o seu endereço de e-mail.</p>
@@ -108,30 +116,31 @@
         </ul>
       </div>
     </div>
-    <div class="miolo rodape__nota"><p>Os pagamentos ainda não estão disponíveis neste site. Galaxy Tab S10 Lite é uma marca da Samsung, e Nintendo Switch 2, da Nintendo. As empresas não participam deste projeto.</p></div>
+    <div class="miolo rodape__nota"><p><span data-se="fechado" hidden>Os pagamentos ainda não estão disponíveis neste site. </span>Galaxy Tab S10 Lite é uma marca da Samsung, e Nintendo Switch 2, da Nintendo. As empresas não participam deste projeto.</p></div>
   </div>
 </footer>
-<script defer src="../data/meta.js"></script>
-<script defer src="../assets/js/base.js"></script>
-<script defer src="../assets/js/servicos.js"></script>
-<script defer src="../assets/js/arthur/nucleo.js"></script>
-<script defer src="../assets/js/arthur/cabelo.js"></script>
-<script defer src="../assets/js/arthur/rig.js"></script>
-<script defer src="../assets/js/arthur/dados.js"></script>
-<script defer src="../assets/js/arthur/movimento.js"></script>
-<script defer src="../assets/js/arthur/falas-dados.js"></script>
-<script defer src="../assets/js/arthur/voz.js"></script>
-<script defer src="../assets/js/arthur/dialogos.js"></script>
-<script defer src="../assets/js/arthur/cerebro.js"></script>
-<script defer src="../assets/js/arthur/estacoes.js"></script>
-<script defer src="../assets/js/cena3d/gerente.js"></script>
-<script defer src="../assets/js/cena3d/pecas.js"></script>
-<script defer src="../assets/js/cena3d/cenas.js"></script>
-<script defer src="../assets/js/interface/sons.js"></script>
-<script defer src="../assets/js/interface/pagina.js"></script>
-<script defer src="../assets/js/interface/trilha.js"></script>
-<script defer src="../assets/js/interface/apoio.js"></script>
-<script defer src="../assets/js/interface/album.js"></script>
-<script defer src="../assets/js/principal.js"></script>
+<script defer src="../data/meta.js?v=202612251856"></script>
+<script defer src="../assets/js/base.js?v=202612251856"></script>
+<script defer src="../assets/js/servicos.js?v=202612251856"></script>
+<script defer src="../assets/js/arthur/nucleo.js?v=202612251856"></script>
+<script defer src="../assets/js/arthur/cabelo.js?v=202612251856"></script>
+<script defer src="../assets/js/arthur/rig.js?v=202612251856"></script>
+<script defer src="../assets/js/arthur/dados.js?v=202612251856"></script>
+<script defer src="../assets/js/arthur/movimento.js?v=202612251856"></script>
+<script defer src="../assets/js/arthur/falas-dados.js?v=202612251856"></script>
+<script defer src="../assets/js/arthur/voz.js?v=202612251856"></script>
+<script defer src="../assets/js/arthur/dialogos.js?v=202612251856"></script>
+<script defer src="../assets/js/arthur/cerebro.js?v=202612251856"></script>
+<script defer src="../assets/js/arthur/estacoes.js?v=202612251856"></script>
+<script defer src="../assets/js/cena3d/gerente.js?v=202612251856"></script>
+<script defer src="../assets/js/cena3d/pecas.js?v=202612251856"></script>
+<script defer src="../assets/js/cena3d/cenas.js?v=202612251856"></script>
+<script defer src="../assets/js/interface/sons.js?v=202612251856"></script>
+<script defer src="../assets/js/interface/pagina.js?v=202612251856"></script>
+<script defer src="../assets/js/interface/trilha.js?v=202612251856"></script>
+<script defer src="../assets/js/interface/apoio.js?v=202612251856"></script>
+<script defer src="../assets/js/interface/pix.js?v=202612251856"></script>
+<script defer src="../assets/js/interface/album.js?v=202612251856"></script>
+<script defer src="../assets/js/principal.js?v=202612251856"></script>
 </body>
 </html>

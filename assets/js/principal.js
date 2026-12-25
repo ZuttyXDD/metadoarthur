@@ -7,7 +7,8 @@
 (function () {
   'use strict';
   var B = MDA.base, $ = B.$;
-  MDA.pagina.iniciar(); MDA.sons.iniciar(); MDA.album.iniciar(); MDA.apoio.iniciar(); MDA.trilha.iniciar();
+  MDA.pagina.iniciar(); MDA.sons.iniciar(); MDA.album.iniciar(); MDA.trilha.iniciar(); MDA.apoio.iniciar(); MDA.pix.iniciar();
+  MDA.servicos.atualizar();                                      // com os apoios abertos, busca o total do Pix
 
   /* ------------------------------------------- preço de referência da meta */
   (function () {

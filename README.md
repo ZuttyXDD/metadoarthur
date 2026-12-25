@@ -1,6 +1,6 @@
 # Meta do Arthur
 
-Site estático de `metadoarthur.com.br`. Abre em qualquer hospedagem de arquivos, sem Node.js e sem servidor.
+Site estático de `metasdoarthur.com.br`. Abre em qualquer hospedagem de arquivos, sem Node.js e sem servidor.
 
 Para ver agora: dê dois cliques em `index.html`.
 
@@ -10,12 +10,11 @@ Para ver agora: dê dois cliques em `index.html`.
 2. No repositório: **Settings > Pages > Build and deployment > Deploy from a branch**. Escolha `main` e `/ (root)`.
 3. Em alguns minutos o site abre em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`. Todos os caminhos são relativos, então funciona dentro da subpasta.
 
-### Domínio próprio (depois)
+### Domínio próprio
 
-1. Registre `metadoarthur.com.br` e aponte o DNS para o GitHub Pages, seguindo a página "Managing a custom domain" da documentação do GitHub.
-2. Em **Settings > Pages > Custom domain**, escreva `metadoarthur.com.br` e ligue **Enforce HTTPS**.
+O endereço é `metasdoarthur.com.br`. No GitHub Pages ele fica em **Settings > Pages > Custom domain**, com **Enforce HTTPS** ligado.
 
-O arquivo `CNAME` não vem nesta pasta de propósito: com ele e sem o DNS pronto, o endereço `github.io` pararia de abrir. O GitHub cria o arquivo sozinho no passo 2. A imagem que aparece ao compartilhar o link usa o endereço do domínio, então só funciona depois que ele estiver no ar.
+**Ao atualizar o site, não apague o arquivo `CNAME`** se ele existir no repositório: é ele que liga o domínio. Ele não vem nesta pasta.
 
 ## Editar o dia a dia
 
@@ -24,11 +23,12 @@ Quase tudo fica em **`data/meta.js`**, com comentários:
 | Quero mudar | Campo |
 |---|---|
 | Nome, descrição, valor e ano da meta | `meta` |
-| Quanto já foi arrecadado | `meta.arrecadado` (em centavos) |
+| Quanto já foi juntado fora do Pix do site | `meta.arrecadado` (em centavos) |
 | Mostrar aviso de valor de demonstração | `meta.arrecadadoDemonstracao: true` |
 | Preço de referência e link do anúncio | `meta.preco` (`null` esconde) |
 | Foto da meta (opcional) | `meta.foto` e o arquivo em `assets/img/` |
 | Valores sugeridos | `apoio.sugestoes` |
+| Abrir ou fechar os apoios por Pix | `apoio.aberto` (leia `docs/INTEGRACAO-EFI.md` antes) |
 | Figurinhas de anos anteriores | `historico` |
 | Nomes no mural (só com autorização) | `apoiadores` |
 | Voz ligada ao abrir | `voz.ligada` (`false` deixa só pelo botão) |
@@ -36,7 +36,7 @@ Quase tudo fica em **`data/meta.js`**, com comentários:
 | Efeitos sonoros | `efeitos.ligados` |
 | E-mail de contato | `contato.email` |
 
-> **Quando juntar dinheiro:** mude só `meta.arrecadado`, em centavos (R$ 150 = `15000`). Com zero, a trilha começa vazia e o Arthur não diz que já avançou.
+> **Quando juntar dinheiro:** mude só `meta.arrecadado`, em centavos (R$ 150 = `15000`). O que entrar pelo Pix do site é somado sozinho: não some de novo. Com zero, a trilha começa vazia e o Arthur não diz que já avançou.
 
 O texto de abertura (`index.html`), a imagem do banner e as imagens `palco-*.webp` citam o Galaxy Tab S10 Lite. Ao trocar de meta, atualize também esses arquivos.
 
@@ -47,7 +47,7 @@ index.html                 página inicial
 404.html                   página de erro (funciona em subpasta e no domínio)
 pages/                     historico, apoiadores, privacidade
 data/meta.js               DADOS DO SITE
-docs/INTEGRACAO-EFI.md     como ligar o Pix no futuro
+docs/INTEGRACAO-EFI.md     como o Pix funciona, como abrir e como fechar
 assets/
   css/                     base.css (tudo que se repete) e inicio.css
   fonts/                   Parkinsans, Figtree e Poppins, com licenças
@@ -58,12 +58,12 @@ assets/
   audio/musica-calma.mp3   música de fundo, cerca de 2 minutos
   js/
     base.js                relógio de animação, ponteiro, preferências, molas
-    servicos.js            única porta para dados e, no futuro, pagamentos
+    servicos.js            única porta para dados e para o servidor do Pix
     principal.js           ordem de partida
     arthur/                o mascote
     cena3d/                palco, tablet, medalha e partículas em Three.js
-    interface/             menu, sons, trilha, apoio, álbum
-    vendor/                Three.js reduzido (só as partes usadas)
+    interface/             menu, sons, trilha, apoio, tela do Pix, álbum
+    vendor/                Three.js reduzido e o gerador de QR Code, com licenças
 ```
 
 Não há etapa de compilação: edite o arquivo e publique.

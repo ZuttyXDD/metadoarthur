@@ -1,13 +1,12 @@
-# Integração futura com o Efí Bank
+# Pix com o Efí Bank
 
-Nada disto está implementado. Este guia descreve como ligar o Pix sem refazer o site.
+Este guia explica como o site recebe apoios por Pix. O servidor e a ponte ficam fora deste repositório.
 
 ## Desenho
 
 ```
-navegador  ──►  Cloudflare Worker  ──►  API Pix do Efí
-   ▲                  │   ▲                  │
-   │                  ▼   └──── webhook ─────┘
+navegador  ──►  Cloudflare Worker  ──►  ponte (Vercel)  ──►  API Pix do Efí
+   ▲                  │
    └── lê a meta ── banco (D1)
 ```
 
@@ -15,49 +14,53 @@ O navegador só conversa com o Worker. Quem tem credencial, certificado e palavr
 
 ## O que já está pronto no site
 
-`assets/js/servicos.js` é a única porta para dados. Com `api: null` ele usa `data/meta.js`. Para ligar o servidor:
+A tela do Pix está pronta: QR Code, copia e cola, espera, confirmação, vencimento e a barra subindo. Os arquivos são `assets/js/servicos.js` (fala com o servidor), `interface/apoio.js` (escolha do valor) e `interface/pix.js` (a tela).
 
-1. Crie `data/config.js` com o endereço do Worker:
-   ```js
-   window.MDA_CONFIG = { api: 'https://ENDERECO-DO-SEU-WORKER' };
-   ```
-2. Carregue esse arquivo antes de `assets/js/servicos.js` nos HTML.
-3. Mude `apoio.aberto` para `true` em `data/meta.js`.
-4. Em `assets/js/interface/apoio.js`, no ponto marcado `FUTURO`, desenhe a tela do Pix com o QR Code e o "copia e cola".
-5. Atualize a página de privacidade **antes** de abrir.
+O site tem três modos:
+
+| Modo | Como liga | O que acontece |
+|---|---|---|
+| fechado | `apoio.aberto: false` em `data/meta.js` | Mostra só a prévia. Nenhum pedido vai ao servidor |
+| teste | abrir o site com `?pix=teste` no fim do endereço | Usa o servidor em Homologação, com aviso de teste na tela |
+| aberto | `apoio.aberto: true` | Pix de verdade. Só funciona com o servidor em Produção |
+
+O servidor informa em que ambiente está. Se ele não combinar com o modo, o site se fecha sozinho: com `aberto: true` e o servidor em Homologação, nenhum código aparece e o total de teste não entra na barra.
+
+O endereço do servidor fica em `apoio.servidor`, em `data/meta.js`. Ele é público e não é senha.
 
 ## Contrato que o site espera do Worker
 
 | Pedido | Resposta |
 |---|---|
 | `GET /meta` | `{ "arrecadado": 85000, "arrecadadoDemonstracao": false }` (centavos) |
-| `GET /apoiadores` | `[{ "nome": "...", "ano": 2027 }]`, só quem autorizou |
-| `POST /apoios` com `{ "valor": 5000 }` | `{ "situacao": "aguardando", "id": "...", "qrcode": "...", "copiaECola": "...", "expira": "..." }` |
-| `GET /apoios/:id` | `{ "situacao": "aguardando" }`, `"pago"` ou `"expirado"` |
+| `POST /apoios` com `{ "valor": 5000 }` | `{ "situacao": "aguardando", "id": "...", "valor": 5000, "copiaECola": "...", "expira": "...", "ambiente": "homologacao" }` |
+| `GET /apoios/:id` | `{ "situacao": "aguardando", "valor": 5000, "copiaECola": "...", "expira": "..." }`; depois, `"pago"` ou `"expirado"` |
 
-O Worker precisa liberar CORS só para o domínio do site.
+O total da barra é `arrecadado` de `data/meta.js` (o que foi juntado fora do Pix) mais o `arrecadado` do servidor. Os nomes do mural são escritos à mão em `data/meta.js`, só com autorização.
+
+Em Produção, o Worker libera CORS só para o domínio do site.
 
 ## Regras do servidor
 
-- **Certificado:** a API Pix do Efí exige OAuth2 e certificado mTLS. No Cloudflare Workers, o certificado entra como *mTLS certificate binding* (`mtls_certificates`), e Client ID e Client Secret como *secrets*. Nunca no repositório.
+- **Certificado:** a API Pix do Efí exige OAuth2 e certificado mTLS. O Cloudflare Workers não apresenta certificado a sites que também usam o Cloudflare, e o Efí usa. Por isso existe uma ponte pequena na Vercel, que guarda o certificado e as credenciais e só atende pedidos assinados pelo Worker. Nada disso vai para o repositório.
 - **Valor:** valide de novo no servidor (mínimo, máximo, número inteiro de centavos). O que chega do navegador não é confiável.
-- **Webhook:** por norma, a comunicação do webhook usa mTLS. A documentação do Efí também descreve a opção *skip-mTLS*; leia as exigências dela antes de escolher.
-- **Confirmação:** ao receber o webhook, consulte a cobrança na API antes de marcar como paga.
+- **Confirmação:** sem webhook. O Worker consulta a cobrança na API, quando a pessoa está na página e numa rotina a cada 5 minutos. Só a resposta do Efí marca um apoio como pago.
 - **Repetição:** o mesmo aviso pode chegar mais de uma vez. Use o `txid` e o `endToEndId` como chaves únicas.
+- **Guarda:** cobrança vencida sem pagamento é apagada depois de 30 dias. Nome e CPF de quem paga não chegam ao banco de dados.
 - **Total:** calcule `arrecadado` somando os pagamentos confirmados no banco. Nunca some no navegador.
 - **Abuso:** limite de pedidos por IP em `POST /apoios` e, se precisar, Turnstile.
-
-Tabela mínima no D1: `apoios (id, txid, e2e_id, valor, situacao, nome_publico, autorizou_nome, criado_em, pago_em)`.
 
 ## Pix Automático
 
 Serve para apoio recorrente. Confirme com o Efí se a conta é elegível antes de planejar a tela. O contrato acima não muda: seria um tipo novo de apoio.
 
-## Antes de abrir
+## Abrir e fechar
 
-- [ ] Testes no ambiente de homologação do Efí, incluindo aviso repetido e valor alterado
-- [ ] Conta em nome de um adulto responsável, com as regras do Efí e os impostos conferidos
-- [ ] `arrecadado` real e aviso de demonstração desligado
-- [ ] Página de privacidade e contato atualizados
+O site só abre quando as duas coisas são verdade: `apoio.aberto: true` em `data/meta.js` e o servidor em Produção. Quem passa o servidor para Produção é o programa `instalar.bat`, com o certificado e as senhas de Produção do Efí.
+
+- **Fechar rápido:** mude `apoio.aberto` para `false` e publique.
+- **Depois de abrir:** faça um Pix real de R$ 5 e confira no extrato do Efí e na barra.
+- **Devolver um Pix:** pelo aplicativo do Efí. O servidor percebe a devolução em até um dia e tira o valor da barra.
+- **Responsável:** a conta que recebe é de um adulto, que precisa conhecer as regras do Efí, as tarifas e a página de privacidade.
 
 Documentação: <https://dev.efipay.com.br/en/docs/api-pix/webhooks/> e <https://developers.cloudflare.com/workers/runtime-apis/mtls/>

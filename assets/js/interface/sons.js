@@ -86,6 +86,8 @@ MDA.sons = (function () {
     B.ouvir('trilha:acendeu', function (d) { tocar('nota', { altura: altura(d.i / d.de * (ESCALA.length - 1)), volume: .7, descanso: 55 }); });
     B.ouvir('trilha:chegou', function () { tocar('brilho'); });
     B.ouvir('apoio:escolheu', function (d) { tocar('escolher', { altura: altura(2 + d.i) }); });
+    B.ouvir('pix:pronto', function () { tocar('pop', { altura: 1.1 }); }); B.ouvir('pix:venceu', function () { tocar('aviso'); });
+    B.ouvir('pix:pago', function () { tocar('medalha'); setTimeout(function () { tocar('brilho'); }, 260); });
     B.ouvir('apoio:aviso', function () { tocar('aviso'); }); B.ouvir('apoio:erro', function () { tocar('erro'); });
     var t = B.$('#palco-tablet'); if (t) t.addEventListener('pointerdown', function () { tocar('lapis', { descanso: 700, altura: .92 + Math.random() * .16 }); });
     var m = B.$('.premio__toque'); if (m) m.addEventListener('click', function () { tocar('medalha', { descanso: 900 }); });

@@ -56,6 +56,7 @@ MDA.dialogos = (function () {
     apoio:        { falas: ['support'], descanso: 120, max: 1 },
     valor:        { falas: ['support_value'], descanso: 90, max: 1 },
     apoiar:       { falas: ['support_soon', 'thanks'], descanso: 0, ordem: true },
+    pagou:        { falas: ['thanks'], descanso: 0 },
     historico:    { falas: ['history', 'history_2'], descanso: 60, max: 2 },
     apoiadores:   { falas: ['supporters'], descanso: 120, max: 1 },
     curiosidade:  { falas: ['curiosity'], descanso: 150, max: 1 },

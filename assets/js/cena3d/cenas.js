@@ -66,7 +66,7 @@ MDA.cenas = (function () {
 
         /* tablet no topo */
         var tab = P.tablet(T, env, painel.canvas), gTab = new T.Group(); gTab.add(tab.grupo); cena.add(gTab); tab.grupo.scale.setScalar(.92);
-        var meta = MDA.servicos.metaLocal(), tTela = 0;
+        var meta = MDA.servicos.metaLocal(), tTela = 0; B.ouvir('meta:mudou', function () { meta = MDA.servicos.metaLocal(); });
         /* silhueta invisível do Arthur: só existe para fazer sombra de verdade nas barras */
         var fant = new T.Group(), inv = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
         var cabeca = new T.Mesh(new T.SphereGeometry(.78, 20, 16), inv), tronco = new T.Mesh(new T.CapsuleGeometry(.42, 1.5, 6, 14), inv); cabeca.position.y = 3.15; tronco.position.y = 1.2; tronco.scale.z = .55; cabeca.scale.z = .6;
@@ -153,7 +153,7 @@ MDA.cenas = (function () {
         [[-2, -.62, '#5A3F92'], [-1, -.22, '#8E72D0'], [0, .06, '#C9B8F5'], [1, -.22, '#8E72D0'], [2, -.62, '#5A3F92']].forEach(function (q, i) {
           var m = new T.Mesh(geo, new T.MeshPhysicalMaterial({ color: q[2], roughness: .4, clearcoat: .6, clearcoatRoughness: .25 })); m.castShadow = m.receiveShadow = true; cena.add(m); pes.push({ m: m, x: q[0] * 1.03, h: q[1], s: M(-1.4), i: i });
         });
-        var tempo = 0, tTela = 0, meta = MDA.servicos.metaLocal();
+        var tempo = 0, tTela = 0, meta = MDA.servicos.metaLocal(); B.ouvir('meta:mudou', function () { meta = MDA.servicos.metaLocal(); });
         return {
           cena: cena, camera: cam, pedeQuadro: true,
           medir: function (w, h) { var a = w / h, v = Math.max(5.35, 5.5 / a), d = v / 2 / Math.tan(12 * Math.PI / 180); cam.position.set(0, 1.55, d); cam.lookAt(0, 1.02, 0); },
