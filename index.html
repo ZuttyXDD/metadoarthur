@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meta do Arthur: rumo ao Galaxy Tab S10 Lite</title>
+<meta name="description" content="Todo ano o Arthur escolhe uma meta. Acompanhe a deste ano, veja quanto falta e saiba como os apoios vão funcionar.">
+<meta name="theme-color" content="#4B3278">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Meta do Arthur">
+<meta property="og:title" content="Meta do Arthur: rumo ao Galaxy Tab S10 Lite">
+<meta property="og:description" content="Todo ano o Arthur escolhe uma meta. Acompanhe a deste ano, veja quanto falta e saiba como os apoios vão funcionar.">
+<meta property="og:url" content="https://metadoarthur.com.br/">
+<meta property="og:image" content="https://metadoarthur.com.br/assets/img/banner-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arthur em cima de uma barra branca, com um tablet flutuando no topo da subida">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/inicio.css">
+<link rel="preload" as="image" href="assets/img/palco-largo.webp" media="(min-aspect-ratio: 82/100)">
+<link rel="preload" as="image" href="assets/img/palco-alto.webp" media="(max-aspect-ratio: 82/100)">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabecalho">
+  <div class="miolo cabecalho__linha">
+    <a class="marca" href="#inicio" aria-label="Meta do Arthur, início" data-arthur="feliz">
+      <img class="marca__clara" src="assets/logo/logo-horizontal-claro.svg" alt="" width="286" height="40">
+      <img class="marca__escura" src="assets/logo/logo-horizontal.svg" alt="" width="286" height="40">
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="#meta" data-arthur="curioso">A meta</a><a href="#apoiar" data-arthur="curioso">Como apoiar</a><a href="#historico" data-arthur="curioso">Histórico</a><a href="#apoiadores" data-arthur="curioso">Apoiadores</a></nav>
+    <a class="tecla tecla--clara tecla--pequena" href="#meta" data-arthur="feliz">Ver a meta</a>
+    <div class="som-caixa">
+      <button class="som" type="button" data-abre-som data-espera aria-expanded="false" aria-controls="painel-som" aria-label="Som do site"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      <div class="painel-som" id="painel-som" role="group" aria-label="Som do site" hidden>
+        <button type="button" role="switch" aria-checked="true" data-chave="voz">Voz do Arthur<i></i></button>
+        <button type="button" role="switch" aria-checked="true" data-chave="musica">Música<i></i></button>
+        <button type="button" role="switch" aria-checked="true" data-chave="efeitos">Efeitos sonoros<i></i></button>
+        <button class="painel-som__tudo" type="button" data-tudo>Desligar tudo</button>
+      </div>
+    </div>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ================================================================ INÍCIO -->
+<section class="inicio escuro" id="inicio">
+  <div class="inicio__palco palco3d" aria-hidden="true">
+    <div class="inicio__reserva">
+      <img data-forma="larga" src="assets/img/palco-largo.webp" alt="" width="1920" height="1080" style="inset:0;width:100%;height:100%;object-fit:cover">
+      <img data-forma="alta" src="assets/img/palco-alto.webp" alt="" width="900" height="1700" hidden loading="lazy">
+    </div>
+    <canvas></canvas>
+  </div>
+  <div class="miolo">
+    <div class="inicio__texto">
+      <h1 class="linhas"><span><span>Todo ano</span></span> <span><span>eu escolho</span></span> <span><span>uma meta e</span></span> <span><span>vou atrás dela.</span></span></h1>
+      <p>Eu sou o Arthur. A meta de <span data-campo="ano">2027</span> é um <span data-campo="nome">Galaxy Tab S10 Lite</span>, e aqui dá para acompanhar cada pedaço do caminho.</p>
+      <div class="acoes">
+        <a class="tecla tecla--clara" href="#meta" data-arthur="feliz">Ver a meta</a>
+        <button class="tecla tecla--vazada" type="button" data-som data-espera aria-pressed="false" data-arthur="encantado"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-som-rotulo>Ouvir o Arthur</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="estacao" data-estacao="inicio" data-contexto="entrada"></div>
+  <div class="divisa" aria-hidden="true"></div>
+</section>
+
+<!-- ================================================================== META -->
+<section class="meta" id="meta" aria-labelledby="titulo-meta">
+  <div class="miolo">
+    <div class="meta__linha">
+      <div class="vitrine">
+        <div class="vitrine__3d palco3d" id="palco-tablet" role="img" tabindex="0" aria-label="Modelo 3D de um tablet com um lápis desenhando na tela. Arraste ou use as setas para girar." data-arthur="encantado" data-arthur-alvo><canvas></canvas></div>
+        <figure class="vitrine__foto"><img src="assets/img/tablet-lapis.webp" alt="Ilustração 3D de um tablet com um lápis desenhando uma montanha na tela" width="820" height="875" loading="lazy"><figcaption></figcaption></figure>
+        <div class="troca" role="group" aria-label="Como ver o tablet"><button type="button" aria-pressed="true">Modelo 3D</button><button type="button" aria-pressed="false">Foto</button></div>
+      </div>
+      <div class="meta__texto surge">
+        <h2 id="titulo-meta" data-campo="nome" data-arthur-alvo>Galaxy Tab S10 Lite</h2>
+        <p data-campo="descricao">Um tablet para desenhar, estudar e criar em qualquer lugar. Vem com caneta S Pen e capa.</p>
+        <dl class="contas">
+          <div><dt>Arrecadado</dt><dd><span data-campo="arrecadado">R$ 0</span><small data-demonstracao hidden>Valor de demonstração, ainda não é dinheiro de verdade.</small></dd></div>
+          <div><dt>Meta de <span data-campo="ano">2027</span></dt><dd data-campo="valor">R$ 2.300</dd></div>
+          <div><dt>Falta</dt><dd data-campo="falta">R$ 2.300</dd></div>
+        </dl>
+        <p class="preco" data-preco hidden></p>
+      </div>
+    </div>
+    <div class="trilha">
+      <div class="trilha__cena">
+      <div class="trilha__barras" id="barra" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="36" data-arthur="feliz"><canvas aria-hidden="true"></canvas></div>
+      <span class="placa" aria-hidden="true">0%</span>
+      <div class="estacao" data-estacao="progresso" data-contexto="progresso"></div>
+      </div>
+      <div class="trilha__pe"><p>Cada barrinha vale <strong data-campo="porBarra">R$ 50</strong>. <span data-acesas>Já são <strong><span data-campo="acesas">0</span> de <span data-campo="barras">46</span></strong> acesas<span data-demonstracao hidden>, como demonstração</span></span>.</p><p>No fim da trilha: <strong data-campo="valor">R$ 2.300</strong></p></div>
+    </div>
+  </div>
+  <div class="divisa" style="color:var(--roxo)" aria-hidden="true"></div>
+</section>
+
+<!-- ================================================================= APOIAR -->
+<section class="apoiar escuro" id="apoiar" aria-labelledby="titulo-apoiar" data-luz>
+  <div class="miolo apoiar__linha">
+    <div>
+      <h2 id="titulo-apoiar" class="linhas"><span><span>Como apoiar</span></span></h2>
+      <p class="apoiar__intro">Os apoios ainda não abriram. Dá para escolher um valor e ver quantas barrinhas ele vai acender quando abrirem.</p>
+      <form class="form" id="form-apoio" novalidate>
+        <fieldset><legend>Escolha um valor</legend><div class="valores"></div></fieldset>
+        <div class="outro"><label for="valor-livre">Outro valor</label>
+          <div class="outro__campo"><b aria-hidden="true">R$</b><input id="valor-livre" type="text" inputmode="decimal" autocomplete="off" placeholder="35,00" aria-describedby="erro-valor"></div>
+          <p class="outro__erro" id="erro-valor" role="alert"></p>
+        </div>
+        <div class="previa"><div class="previa__barras" aria-hidden="true"></div><p aria-live="polite"></p></div>
+        <button class="tecla tecla--clara" type="submit" data-arthur="surpresa">Apoiar a meta</button>
+        <p class="aviso" id="aviso-apoio" role="status" hidden></p>
+      </form>
+      <div class="passos">
+        <h3>Como vai funcionar</h3>
+        <ol class="surge"><li>Você escolhe quanto quer dar, sem valor certo.</li><li>Paga com Pix, sem criar conta no site.</li><li>As barrinhas acendem e o Arthur sobe a trilha.</li></ol>
+      </div>
+    </div>
+    <div class="premio">
+      <div class="premio__3d palco3d" id="palco-medalha" data-arthur-alvo><canvas aria-hidden="true"></canvas><button class="premio__toque" type="button" aria-label="Girar a medalha da conquista" data-arthur="encantado"></button></div>
+      <div class="estacao" data-estacao="apoio" data-contexto="apoio"></div>
+      <div class="premio__chao" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="divisa" style="color:var(--nevoa)" aria-hidden="true"></div>
+</section>
+
+<!-- ============================================================== HISTÓRICO -->
+<section class="historico" id="historico" aria-labelledby="titulo-historico">
+  <div class="miolo">
+    <div class="historico__topo">
+      <div class="historico__texto"><h2 id="titulo-historico" class="linhas"><span><span>Álbum de metas</span></span></h2><p>Cada ano vira uma figurinha. Toque em uma para virar.<span data-tem-exemplo hidden> As que têm carimbo são modelos: dão lugar às de verdade conforme os anos passam.</span></p></div>
+      <div class="estacao" data-estacao="historico" data-contexto="historico"></div>
+    </div>
+    <ul class="album" id="album" data-max="3" data-arthur-alvo></ul>
+    <p class="historico__fim"><a class="elo" href="pages/historico.html" data-arthur="curioso">Abrir o álbum completo</a></p>
+  </div>
+  <div class="divisa" aria-hidden="true"></div>
+</section>
+
+<!-- ============================================================= APOIADORES -->
+<section class="mural" id="apoiadores" aria-labelledby="titulo-mural">
+  <div class="miolo mural__linha">
+    <div>
+      <h2 id="titulo-mural" class="linhas"><span><span>Mural de quem</span></span> <span><span>ajudou</span></span></h2>
+      <p data-mural-vazio>O mural está vazio porque os apoios ainda não abriram. Quando abrirem, só aparece aqui quem autorizar o próprio nome.</p>
+      <p data-mural-cheio hidden>Obrigado a cada pessoa deste mural. Só aparece aqui quem autorizou o próprio nome.</p>
+      <a class="elo" href="pages/apoiadores.html" data-arthur="curioso">Ver a página do mural</a>
+    </div>
+    <div class="parede"><div class="estacao" data-estacao="mural" data-contexto="apoiadores" data-modo="sentado"></div><ul class="tijolos" data-vagas="16" data-arthur-alvo></ul></div>
+  </div>
+  <div class="divisa" style="color:var(--noite)" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer class="rodape escuro" id="rodape">
+  <div class="miolo rodape__topo">
+    <div class="rodape__texto surge">
+      <h2>Valeu por passar aqui.</h2>
+      <p>A barra vai subindo aos poucos. Volte quando quiser para ver em que altura o Arthur está.</p>
+    </div>
+    <div class="estacao" data-estacao="rodape" data-contexto="despedida"></div>
+  </div>
+  <div class="rodape__fim">
+    <div class="miolo rodape__colunas">
+      <div>
+        <img src="assets/logo/logo-horizontal-claro.svg" alt="Meta do Arthur" width="315" height="44" loading="lazy">
+        <p style="margin-top:20px">Projeto pessoal do Arthur: a cada ano, uma meta, com o progresso à vista de todo mundo.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h3>Páginas</h3>
+        <ul>
+          <li><a href="#meta">A meta</a></li>
+          <li><a href="#apoiar">Como apoiar</a></li>
+          <li><a href="pages/historico.html">Álbum de metas</a></li>
+          <li><a href="pages/apoiadores.html">Mural de apoiadores</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Informações</h3>
+        <ul>
+          <li><a href="pages/privacidade.html">Privacidade</a></li>
+          <li>Contato: <span data-contato>veja a página de privacidade</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="miolo rodape__nota"><p>Os pagamentos ainda não estão disponíveis neste site. Galaxy Tab S10 Lite é uma marca da Samsung, e Nintendo Switch 2, da Nintendo. As empresas não participam deste projeto.</p></div>
+  </div>
+</footer>
+<noscript><style>.troca,.form,.som-caixa,.acoes button{display:none!important}</style></noscript>
+<script defer src="data/meta.js"></script>
+<script defer src="assets/js/base.js"></script>
+<script defer src="assets/js/servicos.js"></script>
+<script defer src="assets/js/arthur/nucleo.js"></script>
+<script defer src="assets/js/arthur/cabelo.js"></script>
+<script defer src="assets/js/arthur/rig.js"></script>
+<script defer src="assets/js/arthur/dados.js"></script>
+<script defer src="assets/js/arthur/movimento.js"></script>
+<script defer src="assets/js/arthur/falas-dados.js"></script>
+<script defer src="assets/js/arthur/voz.js"></script>
+<script defer src="assets/js/arthur/dialogos.js"></script>
+<script defer src="assets/js/arthur/cerebro.js"></script>
+<script defer src="assets/js/arthur/estacoes.js"></script>
+<script defer src="assets/js/cena3d/gerente.js"></script>
+<script defer src="assets/js/cena3d/pecas.js"></script>
+<script defer src="assets/js/cena3d/cenas.js"></script>
+<script defer src="assets/js/interface/sons.js"></script>
+<script defer src="assets/js/interface/pagina.js"></script>
+<script defer src="assets/js/interface/trilha.js"></script>
+<script defer src="assets/js/interface/apoio.js"></script>
+<script defer src="assets/js/interface/album.js"></script>
+<script defer src="assets/js/principal.js"></script>
+</body>
+</html>
